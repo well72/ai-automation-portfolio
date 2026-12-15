@@ -1,0 +1,30 @@
+services:
+  python-api:
+    build: .
+    container_name: langchain-api
+    ports:
+      - "8500:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Это заставит сервер автоматически перезагружаться при изменении кода
+    command: uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # (Опционально) Если хочешь, чтобы Postgres тоже управлялся здесь:
+  # postgres:
+  #   image: pgvector/pgvector:pg16
+  #   container_name: postgres-rag
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #     POSTGRES_DB: postgres
+  #   ports:
+  #     - "5433:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:
