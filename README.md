@@ -3,7 +3,7 @@
 Портфолио проектов по автоматизации бизнес-процессов с использованием LLM. Российский стек: GigaChat, YandexGPT, Ollama, pgvector, n8n.
 
 **Автор:** Валерий Клиценко — AI Automation Engineer / AI-архитектор
-**Контакты:** [email]well7200@mail.ru · [Telegram]@well72
+**Контакты:** email: well7200@mail.ru · Telegram: @well72
 
 ---
 
